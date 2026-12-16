@@ -30,7 +30,7 @@ Melvor Idle 2 玩家必备的微信小程序助手：攻略速查、练级计算
 │   ├── game-data.js               # 经验表 / 技能 / 练级路线 / 任务
 │   ├── codex-data.js              # 层级、物品、怪物图鉴数据
 │   └── progress-store.js          # 本地进度存储
-├── images/                        # 1257 张本地图标（WebP）
+├── images/                        # 1257 张本地图标（PNG）
 └── DEVELOPMENT_LOG.md             # 开发日志（逐任务改动 / 验证 / 遗留）
 ```
 
