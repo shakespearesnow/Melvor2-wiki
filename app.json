@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/calculator/calculator",
+    "pages/codex/codex",
+    "pages/tracker/tracker"
+  ],
+  "window": {
+    "navigationBarTitleText": "Melvor 2 助手",
+    "navigationBarBackgroundColor": "#1c2431",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef1f5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#c79a3a",
+    "backgroundColor": "#1c2431",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "攻略" },
+      { "pagePath": "pages/calculator/calculator", "text": "计算器" },
+      { "pagePath": "pages/codex/codex", "text": "图鉴" },
+      { "pagePath": "pages/tracker/tracker", "text": "我的进度" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
