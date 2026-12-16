@@ -49,6 +49,20 @@
       <view class="quest-body" wx:if="{{expanded === item.key}}" catchtap="noop">
         <view class="summary">{{item.summary}}</view>
 
+        <view class="prereq-box">
+          <text class="prereq-title">{{t.quests_prereqTitle}}</text>
+          <view class="prereq-line">
+            <text class="prereq-key">{{t.quests_prereqQuest}}</text>
+            <text class="prereq-val">{{item.prereq || t.quests_none}}</text>
+          </view>
+          <view class="prereq-line" wx:if="{{item.reqLevels.length > 0}}">
+            <text class="prereq-key">{{t.quests_prereqSkills}}</text>
+            <view class="chips">
+              <text class="chip req" wx:for="{{item.reqLevels}}" wx:for-item="rl" wx:key="*this">{{rl}}</text>
+            </view>
+          </view>
+        </view>
+
         <view class="steps">
           <view class="step" wx:for="{{item.steps}}" wx:for-item="st" wx:for-index="si" wx:key="n">
             <view class="step-head">

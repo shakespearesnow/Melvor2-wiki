@@ -3,6 +3,8 @@
 // 字段：act 幕次 | order 全链序号 | name/en 任务名 | prereq/enPrereq 前置任务
 //       summary/enSummary 简介 | steps[{ n/enN, desc/enDesc, hand/enHand, goals/enGoals }]
 //       rewards/enRewards 奖励 | req/enReq、reward/enReward 为计算器「任务里程」摘要
+//       reqLevels 技能等级前提（源自官方单任务攻略的 Prerequisites and skill levels；无则缺省）
+//         [{ skill 技能 id, lvl 等级, altSkill/altLvl 可替代技能（二选一） }]
 //       searchText 中英合并搜索串（小写）
 const QUESTS = [
   {
@@ -130,6 +132,12 @@ const QUESTS = [
     prereq: "迷雾侦察", enPrereq: "Misty Reconnaissance",
     summary: "做 1 双硫磺防护手套、交 25 个易爆火焰符文，击杀 5 只暴躁魔像，再做 10 个峡谷支撑并交 10 个钢制岩锚。",
     enSummary: "Make Sulfur Protection Gloves, hand in 25 Volatile Fire Runes, kill 5 Grumpy Golems, then make 10 Canyon Support and hand in 10 Steel Rock Anchors.",
+    reqLevels: [
+      { skill: "mining", lvl: 18 },
+      { skill: "crafting", lvl: 25 },
+      { skill: "runecrafting", lvl: 20 },
+      { skill: "smithing", lvl: 22 },
+    ],
     steps: [
       {
         n: "第 1 步", enN: "Step 1",
@@ -193,6 +201,11 @@ const QUESTS = [
     prereq: "地牢突围", enPrereq: "Dungeon Breakout",
     summary: "交 5 个草莓蛋糕，击杀 1 只腐化树精，收集 25 份树精残骸并焚烧 25 次。",
     enSummary: "Hand in 5 Strawberry Cakes, kill 1 Tainted Treant, then collect 25 Treant Remains and burn them 25 times.",
+    reqLevels: [
+      { skill: "cooking", lvl: 23, altSkill: "thieving", altLvl: 30 },
+      { skill: "woodcutting", lvl: 30 },
+      { skill: "firemaking", lvl: 30 },
+    ],
     steps: [
       {
         n: "第 1 步", enN: "Step 1",

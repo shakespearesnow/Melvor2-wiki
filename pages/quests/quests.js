@@ -1,16 +1,22 @@
 const { QUESTS } = require('../../utils/quest-data.js');
 const i18n = require('../../utils/i18n.js');
+const { formatReqLevels } = require('../../utils/quest-levels.js');
 
 function toView(q, idx, lang, t) {
   const en = lang === 'en';
   const prereq = en ? q.enPrereq : q.prereq;
+  const reqLevels = formatReqLevels(q.reqLevels, lang);
+  const baseMeta = q.steps.length + t.quests_stepsSuffix + ' · ' + (prereq ? t.quests_prereqPrefix + prereq : t.quests_chainStart);
+  const metaText = reqLevels.length ? baseMeta + t.quests_reqPrefix + reqLevels.length + t.quests_reqSuffix : baseMeta;
   return {
     key: q.order,
     idx: idx + 1,
     act: q.act,
     actLabel: q.act === 1 ? t.quests_act1 : t.quests_act2,
     name: en ? q.en : q.name,
-    metaText: q.steps.length + t.quests_stepsSuffix + ' · ' + (prereq ? t.quests_prereqPrefix + prereq : t.quests_chainStart),
+    prereq,
+    reqLevels,
+    metaText,
     summary: en ? q.enSummary : q.summary,
     stepCount: q.steps.length,
     steps: q.steps.map((s) => ({
@@ -20,7 +26,7 @@ function toView(q, idx, lang, t) {
       goals: en ? s.enGoals : s.goals,
     })),
     rewards: en ? q.enRewards : q.rewards,
-    searchText: q.searchText || '',
+    searchText: ((q.searchText || '') + ' ' + formatReqLevels(q.reqLevels, 'zh').join(' ') + ' ' + formatReqLevels(q.reqLevels, 'en').join(' ')).toLowerCase(),
   };
 }
 

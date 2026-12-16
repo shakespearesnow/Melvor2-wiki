@@ -98,6 +98,7 @@
         <text class="quest-act">{{item.actText}}</text>
         <text class="quest-name">{{item.name}}</text>
       </view>
+      <view class="quest-line" wx:if="{{item.prereqLine}}"><text class="quest-label">{{t.calc_questPrereq}}</text><text class="quest-text">{{item.prereqLine}}</text></view>
       <view class="quest-line"><text class="quest-label">{{t.calc_questReq}}</text><text class="quest-text">{{item.req}}</text></view>
       <view class="quest-line"><text class="quest-label">{{t.calc_questReward}}</text><text class="quest-text reward">{{item.reward}}</text></view>
     </view>

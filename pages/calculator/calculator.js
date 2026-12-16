@@ -1,6 +1,7 @@
 const { SKILLS, TRAINING_ROUTES, XP_TOTAL } = require('../../utils/game-data.js');
 const { QUESTS } = require('../../utils/quest-data.js');
 const i18n = require('../../utils/i18n.js');
+const { formatReqLevels } = require('../../utils/quest-levels.js');
 
 function buildModes(t) {
   return [
@@ -56,13 +57,19 @@ Page({
     const skillPicker = trainable.map((s) => (lang === 'en' ? s.en : s.name));
     const curSkill = trainable[this.data.skillIndex] || trainable[0];
     const route = TRAINING_ROUTES[curSkill.id] || [];
-    const quests = QUESTS.map((q) => ({
-      key: q.order,
-      name: lang === 'en' ? q.en : q.name,
-      req: lang === 'en' ? q.enReq : q.req,
-      reward: lang === 'en' ? q.enReward : q.reward,
-      actText: lang === 'en' ? 'Act ' + q.act : (q.act === 1 ? '第一幕' : '第二幕'),
-    }));
+    const quests = QUESTS.map((q) => {
+      const en = lang === 'en';
+      const levels = formatReqLevels(q.reqLevels, lang);
+      const prereqLine = [(en ? q.enPrereq : q.prereq), levels.join(' / ')].filter(Boolean).join(' · ');
+      return {
+        key: q.order,
+        name: en ? q.en : q.name,
+        prereqLine,
+        req: en ? q.enReq : q.req,
+        reward: en ? q.enReward : q.reward,
+        actText: en ? 'Act ' + q.act : (q.act === 1 ? '第一幕' : '第二幕'),
+      };
+    });
     this.setData({ lang, t, modes: buildModes(t), skillPicker, routePicker: route.map((r) => r[0]), quests }, () => {
       this.calcXp();
       this.calcEstimate();
