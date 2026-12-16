@@ -51,13 +51,14 @@
 
         <view class="prereq-box">
           <text class="prereq-title">{{t.quests_prereqTitle}}</text>
-          <view class="prereq-line">
+          <view class="prereq-item">
             <text class="prereq-key">{{t.quests_prereqQuest}}</text>
-            <text class="prereq-val">{{item.prereq || t.quests_none}}</text>
+            <text class="prereq-val" wx:if="{{item.prereq}}">{{item.prereq}}</text>
+            <text class="prereq-val none" wx:else>{{t.quests_none}}</text>
           </view>
-          <view class="prereq-line" wx:if="{{item.reqLevels.length > 0}}">
+          <view class="prereq-item" wx:if="{{item.reqLevels.length > 0}}">
             <text class="prereq-key">{{t.quests_prereqSkills}}</text>
-            <view class="chips">
+            <view class="chips prereq-chips">
               <text class="chip req" wx:for="{{item.reqLevels}}" wx:for-item="rl" wx:key="*this">{{rl}}</text>
             </view>
           </view>
