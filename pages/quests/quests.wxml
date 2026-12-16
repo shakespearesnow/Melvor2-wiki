@@ -60,7 +60,10 @@
           <view class="prereq-row" wx:if="{{item.reqLevels.length > 0}}">
             <text class="prereq-key">{{t.quests_prereqSkills}}</text>
             <view class="chips prereq-chips">
-              <text class="chip req" wx:for="{{item.reqLevels}}" wx:for-item="rl" wx:key="*this">{{rl}}</text>
+              <view class="chip req" wx:for="{{item.reqChips}}" wx:for-item="rc" wx:key="key">
+                <image class="chip-icon" src="{{rc.icon}}" mode="aspectFit" />
+                <text>{{rc.text}}</text>
+              </view>
             </view>
           </view>
         </view>
@@ -75,12 +78,16 @@
               <view class="task-hand" wx:if="{{st.hand.length > 0}}">
                 <text class="task-label">{{t.quests_handIn}}</text>
                 <view class="chips">
-                  <text class="chip hand" wx:for="{{st.hand}}" wx:for-item="h" wx:key="*this">{{h}}</text>
+                  <view class="chip hand" wx:for="{{st.hand}}" wx:for-item="h" wx:key="text">
+                    <image class="chip-icon" wx:if="{{h.icon}}" src="{{h.icon}}" mode="aspectFit" />
+                    <text>{{h.text}}</text>
+                  </view>
                 </view>
               </view>
-              <view class="task-goal" wx:for="{{st.goals}}" wx:for-item="g" wx:key="*this">
-                <text class="goal-bullet">◆</text>
-                <text class="goal-text">{{g}}</text>
+              <view class="task-goal" wx:for="{{st.goals}}" wx:for-item="g" wx:key="text">
+                <image class="goal-icon" wx:if="{{g.icon}}" src="{{g.icon}}" mode="aspectFit" />
+                <text class="goal-bullet" wx:else>◆</text>
+                <text class="goal-text">{{g.text}}</text>
               </view>
             </view>
           </view>
@@ -89,7 +96,10 @@
         <view class="rewards">
           <text class="block-label">{{t.quests_rewards}}</text>
           <view class="chips">
-            <text class="chip reward" wx:for="{{item.rewards}}" wx:for-item="r" wx:key="*this">{{r}}</text>
+            <view class="chip reward" wx:for="{{item.rewards}}" wx:for-item="r" wx:key="text">
+              <image class="chip-icon" wx:if="{{r.icon}}" src="{{r.icon}}" mode="aspectFit" />
+              <text>{{r.text}}</text>
+            </view>
           </view>
         </view>
       </view>

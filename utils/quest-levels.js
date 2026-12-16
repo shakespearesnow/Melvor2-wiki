@@ -26,4 +26,14 @@ function formatReqLevels(list, lang) {
   return (list || []).map((r) => fmtOne(r, l));
 }
 
-module.exports = { formatReqLevels, skillName };
+// 带图标的技能前提条目：{ key, text, icon }（主技能图标；二选一时图标取主技能）
+function reqChips(list, lang) {
+  const l = lang === 'en' ? 'en' : 'zh';
+  return (list || []).map((r, i) => ({
+    key: i,
+    text: fmtOne(r, l),
+    icon: '/images/skills_' + r.skill + '.png',
+  }));
+}
+
+module.exports = { formatReqLevels, reqChips, skillName };

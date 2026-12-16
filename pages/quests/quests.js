@@ -1,6 +1,6 @@
 const { QUESTS } = require('../../utils/quest-data.js');
 const i18n = require('../../utils/i18n.js');
-const { formatReqLevels } = require('../../utils/quest-levels.js');
+const { formatReqLevels, reqChips } = require('../../utils/quest-levels.js');
 
 function toView(q, idx, lang, t) {
   const en = lang === 'en';
@@ -16,16 +16,17 @@ function toView(q, idx, lang, t) {
     name: en ? q.en : q.name,
     prereq,
     reqLevels,
+    reqChips: reqChips(q.reqLevels, lang),
     metaText,
     summary: en ? q.enSummary : q.summary,
     stepCount: q.steps.length,
     steps: q.steps.map((s) => ({
       n: en ? s.enN : s.n,
       desc: en ? s.enDesc : s.desc,
-      hand: en ? s.enHand : s.hand,
-      goals: en ? s.enGoals : s.goals,
+      hand: (en ? s.enHand : s.hand).map((h, i) => ({ text: h, icon: (s.handIcons || [])[i] || '' })),
+      goals: (en ? s.enGoals : s.goals).map((g, i) => ({ text: g, icon: (s.goalIcons || [])[i] || '' })),
     })),
-    rewards: en ? q.enRewards : q.rewards,
+    rewards: (en ? q.enRewards : q.rewards).map((r, i) => ({ text: r, icon: (q.rewardsIcons || [])[i] || '' })),
     searchText: ((q.searchText || '') + ' ' + formatReqLevels(q.reqLevels, 'zh').join(' ') + ' ' + formatReqLevels(q.reqLevels, 'en').join(' ')).toLowerCase(),
   };
 }
