@@ -1,4 +1,5 @@
-const { SKILLS, TRAINING_ROUTES, XP_TOTAL, QUESTS } = require('../../utils/game-data.js');
+const { SKILLS, TRAINING_ROUTES, XP_TOTAL } = require('../../utils/game-data.js');
+const { QUESTS } = require('../../utils/quest-data.js');
 
 Page({
   data: {

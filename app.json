@@ -3,6 +3,7 @@
     "pages/index/index",
     "pages/calculator/calculator",
     "pages/codex/codex",
+    "pages/quests/quests",
     "pages/tracker/tracker"
   ],
   "window": {
@@ -21,6 +22,7 @@
       { "pagePath": "pages/index/index", "text": "攻略" },
       { "pagePath": "pages/calculator/calculator", "text": "计算器" },
       { "pagePath": "pages/codex/codex", "text": "图鉴" },
+      { "pagePath": "pages/quests/quests", "text": "任务" },
       { "pagePath": "pages/tracker/tracker", "text": "我的进度" }
     ]
   },

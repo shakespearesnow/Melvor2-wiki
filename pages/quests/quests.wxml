@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="hero">
+    <text class="eyebrow">MELVOR IDLE 2 · QUESTS</text>
+    <text class="title">剧情任务</text>
+    <text class="subtitle">全 17 个主线任务 · Act 1 共 8 个 · Act 2 共 9 个</text>
+  </view>
+
+  <scroll-view class="filters" scroll-x>
+    <view
+      class="filter {{activeAct === item.key ? 'active' : ''}}"
+      wx:for="{{acts}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="switchAct"
+    >{{item.label}}<text class="filter-count">{{item.count}}</text></view>
+  </scroll-view>
+
+  <view class="search-bar">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="搜索任务名或简介，如 Sea Griffin" bindinput="onSearch" value="{{keyword}}" />
+  </view>
+
+  <view class="count">共 {{list.length}} 个任务 · 点击展开详情</view>
+
+  <view class="list">
+    <view
+      class="quest card {{expanded === item.name ? 'open' : ''}}"
+      wx:for="{{list}}"
+      wx:key="name"
+      data-name="{{item.name}}"
+      bindtap="toggleQuest"
+    >
+      <view class="quest-head">
+        <text class="quest-no">{{item.idx < 10 ? '0' + item.idx : item.idx}}</text>
+        <view class="quest-main">
+          <view class="quest-name-row">
+            <text class="quest-name">{{item.name}}</text>
+            <text class="act-badge act-{{item.act}}">Act {{item.act}}</text>
+          </view>
+          <text class="quest-meta">{{item.stepCount}} 步 · {{item.prereq ? '前置：' + item.prereq : '任务链起点'}}</text>
+        </view>
+        <text class="chevron">{{expanded === item.name ? '▾' : '▸'}}</text>
+      </view>
+
+      <view class="quest-body" wx:if="{{expanded === item.name}}" catchtap="noop">
+        <view class="summary">{{item.summary}}</view>
+
+        <view class="steps">
+          <view class="step" wx:for="{{item.steps}}" wx:for-item="st" wx:for-index="si" wx:key="n">
+            <view class="step-head">
+              <text class="step-num">{{st.n}}</text>
+              <text class="step-desc">{{st.desc}}</text>
+            </view>
+            <view class="step-tasks" wx:if="{{st.hand.length > 0 || st.goals.length > 0}}">
+              <view class="task-hand" wx:if="{{st.hand.length > 0}}">
+                <text class="task-label">上交</text>
+                <view class="chips">
+                  <text class="chip hand" wx:for="{{st.hand}}" wx:for-item="h" wx:key="*this">{{h}}</text>
+                </view>
+              </view>
+              <view class="task-goal" wx:for="{{st.goals}}" wx:for-item="g" wx:key="*this">
+                <text class="goal-bullet">◆</text>
+                <text class="goal-text">{{g}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="rewards">
+          <text class="block-label">奖励</text>
+          <view class="chips">
+            <text class="chip reward" wx:for="{{item.rewards}}" wx:for-item="r" wx:key="*this">{{r}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}"><text>没有匹配的任务。</text></view>
+    <view class="footer-note">数据源自 melvor2.com 官方任务指南 · 共 {{total}} 个任务</view>
+  </view>
+</view>
