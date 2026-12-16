@@ -66,6 +66,13 @@
 - 清理：指南源数据里的内部 token（如 AgilityCompleteCourse、ThievingPickpocketTarget 等）在生成时转成中文描述并合并重复项（×N）。
 - **验证**：17 任务 / Act 1:8 / Act 2:9；页面筛选、搜索（sea griffin 命中 The Big City）、展开收起、空结果逻辑模拟通过；全部 JS/JSON 语法通过。主包约 1.38MB。
 
+### 任务十 · 任务栏全中文化（消除中英文混杂）
+- 用户反馈任务详情里中文简介与英文步骤/目标/奖励混排（如「Step 2 · If I didn't know better...」「Kill 3 Archery Target using Ranged」「2,000 Gold Pieces」）。
+- 数据：17 个任务的「任务名 / 前置任务 / 步骤描述 / 上交物品 / 步骤目标 / 奖励」全部人工译为中文，步骤标题由 `Step N` 改为「第 N 步」，Act 标签改为「第一幕 / 第二幕」；摘要与计算器「任务里程」的 req / reward 同步改为中文。
+- 搜索：`quest-data.js` 每条新增 `en`（英文原名）与 `enText`（英文原文串）字段，仅在搜索时参与匹配——界面纯中文，但输入 `Sea Griffin` 等英文词仍能命中对应任务。
+- 页面：`pages/quests` 搜索框改为基于统一词池匹配（名 / 简介 / 前置 / 英文原名 / 英文物品），placeholder 改为中文提示；步骤序号列宽 86rpx → 104rpx 以容纳「第 N 步」；`pages/calculator` 任务里程碑的幕次文案同步中文化。
+- **验证**：程序断言 17 条任务的可见字段（name / prereq / summary / steps / rewards / req / reward）无任何英文单词残留；各步 hand / goals 数量与英文原数据逐项一致；搜索 `sea griffin` → 大城市、`敏捷` → 象牙图书馆 / 沉没之塔；全部 JS 语法通过；主包约 1.41MB。
+
 ## 验证方法汇总
 
 | 项目 | 方法 | 结果 |
@@ -75,7 +82,7 @@
 | 数据完整性 | `require` 后统计条目数 | 与预期一致 |
 | 任务页逻辑 | Node 模拟 Page 生命周期跑筛选/搜索/展开 | 全部符合预期 |
 | 包体积 | 累加文件实际字节 | 约 1.38MB < 2MB |
-| 真机渲染 | 用户手机微信实测 | 界面正常，图标问题已在任务八修复（待复测） |
+| 真机渲染 | 用户手机微信实测 | 界面正常，图标问题已在任务八修复；任务十中文化后待复测 |
 
 ## 遗留事项
 

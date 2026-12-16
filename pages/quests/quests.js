@@ -5,6 +5,8 @@ function toView(q, idx) {
     idx: idx + 1,
     act: q.act,
     name: q.name,
+    en: q.en || '',
+    keywordPool: [q.name, q.summary, q.prereq || '', q.en || '', q.enText || ''].join(' ').toLowerCase(),
     prereq: q.prereq || '',
     summary: q.summary,
     stepCount: q.steps.length,
@@ -30,8 +32,8 @@ Page({
       total: all.length,
       acts: [
         { key: 'all', label: '全部', count: all.length },
-        { key: '1', label: 'Act 1', count: all.filter((q) => q.act === 1).length },
-        { key: '2', label: 'Act 2', count: all.filter((q) => q.act === 2).length },
+        { key: '1', label: '第一幕', count: all.filter((q) => q.act === 1).length },
+        { key: '2', label: '第二幕', count: all.filter((q) => q.act === 2).length },
       ],
     }, () => this.applyFilter());
   },
@@ -42,9 +44,7 @@ Page({
     const list = this._all.filter((q) => {
       if (activeAct !== 'all' && String(q.act) !== activeAct) return false;
       if (!kw) return true;
-      return q.name.toLowerCase().indexOf(kw) >= 0
-        || q.summary.toLowerCase().indexOf(kw) >= 0
-        || q.prereq.toLowerCase().indexOf(kw) >= 0;
+      return q.keywordPool.indexOf(kw) >= 0;
     });
     this.setData({ list });
   },

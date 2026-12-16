@@ -88,7 +88,7 @@
   <!-- 任务里程碑 -->
   <view class="card panel" wx:if="{{mode === 'quest'}}">
     <text class="section-title">剧情任务里程碑</text>
-    <text class="section-subtitle">Act 1 共 8 个 · Act 2 共 9 个，需按顺序完成</text>
+    <text class="section-subtitle">第一幕 8 个 · 第二幕 9 个，需按顺序完成</text>
     <view class="quest-item" wx:for="{{quests}}" wx:key="name">
       <view class="quest-head">
         <text class="quest-act">{{item.actText}}</text>

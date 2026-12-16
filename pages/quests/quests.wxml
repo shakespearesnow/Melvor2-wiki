@@ -2,7 +2,7 @@
   <view class="hero">
     <text class="eyebrow">MELVOR IDLE 2 · QUESTS</text>
     <text class="title">剧情任务</text>
-    <text class="subtitle">全 17 个主线任务 · Act 1 共 8 个 · Act 2 共 9 个</text>
+    <text class="subtitle">全 17 个主线任务 · 第一幕 8 个 · 第二幕 9 个</text>
   </view>
 
   <scroll-view class="filters" scroll-x>
@@ -17,7 +17,7 @@
 
   <view class="search-bar">
     <text class="search-icon">⌕</text>
-    <input class="search-input" placeholder="搜索任务名或简介，如 Sea Griffin" bindinput="onSearch" value="{{keyword}}" />
+    <input class="search-input" placeholder="搜索任务名、简介或物品，支持中英文" bindinput="onSearch" value="{{keyword}}" />
   </view>
 
   <view class="count">共 {{list.length}} 个任务 · 点击展开详情</view>
@@ -35,7 +35,7 @@
         <view class="quest-main">
           <view class="quest-name-row">
             <text class="quest-name">{{item.name}}</text>
-            <text class="act-badge act-{{item.act}}">Act {{item.act}}</text>
+            <text class="act-badge act-{{item.act}}">{{item.act === 1 ? '第一幕' : '第二幕'}}</text>
           </view>
           <text class="quest-meta">{{item.stepCount}} 步 · {{item.prereq ? '前置：' + item.prereq : '任务链起点'}}</text>
         </view>
@@ -76,6 +76,6 @@
     </view>
 
     <view class="empty" wx:if="{{list.length === 0}}"><text>没有匹配的任务。</text></view>
-    <view class="footer-note">数据源自 melvor2.com 官方任务指南 · 共 {{total}} 个任务</view>
+    <view class="footer-note">数据源自 melvor2.com 官方任务指南 · 共 {{total}} 个任务 · 任务名与物品名为中文译名</view>
   </view>
 </view>

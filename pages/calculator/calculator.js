@@ -31,7 +31,7 @@ Page({
     this._skills = trainable;
     const skillPicker = trainable.map((s) => s.name);
     const firstRoute = TRAINING_ROUTES[trainable[0].id] || [];
-    const quests = QUESTS.map((q) => Object.assign({}, q, { actText: 'Act ' + q.act }));
+    const quests = QUESTS.map((q) => Object.assign({}, q, { actText: q.act === 1 ? '第一幕' : '第二幕' }));
     this.setData({
       skillPicker,
       routePicker: firstRoute.map((r) => r[0]),

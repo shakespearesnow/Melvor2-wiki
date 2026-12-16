@@ -96,14 +96,14 @@
 .step-head { display: flex; align-items: baseline; }
 .step-num {
   flex-shrink: 0;
-  width: 86rpx;
+  width: 104rpx;
   font-size: 20rpx;
   color: #c79a3a;
   font-weight: 700;
 }
 .step-desc { flex: 1; font-size: 24rpx; color: #6b7686; line-height: 1.5; }
 
-.step-tasks { margin-top: 10rpx; padding-left: 86rpx; }
+.step-tasks { margin-top: 10rpx; padding-left: 104rpx; }
 .task-hand { display: flex; align-items: flex-start; margin-bottom: 4rpx; }
 .task-label {
   flex-shrink: 0;
