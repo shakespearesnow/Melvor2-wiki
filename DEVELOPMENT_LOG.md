@@ -73,6 +73,15 @@
 - 页面：`pages/quests` 搜索框改为基于统一词池匹配（名 / 简介 / 前置 / 英文原名 / 英文物品），placeholder 改为中文提示；步骤序号列宽 86rpx → 104rpx 以容纳「第 N 步」；`pages/calculator` 任务里程碑的幕次文案同步中文化。
 - **验证**：程序断言 17 条任务的可见字段（name / prereq / summary / steps / rewards / req / reward）无任何英文单词残留；各步 hand / goals 数量与英文原数据逐项一致；搜索 `sea griffin` → 大城市、`敏捷` → 象牙图书馆 / 沉没之塔；全部 JS 语法通过；主包约 1.41MB。
 
+### 任务十一 · 全站中英文切换（英文模式还原官方原版）
+- 用户要求整个页面加中英文切换按钮，英文模式内容与官方原版一致（避免搜英文任务名查不到）。
+- 基础设施：新增 `utils/i18n.js` —— 语言偏好存本地（key `melvor2_lang`，默认中文）；集中管理 86 条界面文案（中 / 英各一份）、物品用途标签与怪物风格的英文映射、tabBar 与导航栏标题映射；`applyChrome(lang, pageKey)` 负责 `wx.setTabBarItem` 与 `wx.setNavigationBarTitle`。
+- 切换入口：5 个页面 hero 右上角统一「中 / EN」胶囊开关（`app.wxss` 全局 `.lang-switch` 样式），点击即时刷新当前页并记住选择；其他页面 `onShow` 检测到语言变化自动重渲染。
+- 任务数据：`utils/quest-data.js` 改为中英双语结构 —— 每条任务同时保留中文译名与英文原版（`name/en`、`prereq/enPrereq`、`summary/enSummary`、`steps[].n/enN、desc/enDesc、hand/enHand、goals/enGoals`、`rewards/enRewards`、`req/enReq、reward/enReward`），英文结构取自官方指南原文，并补充 17 条英文摘要；`searchText` 合并中英全部文本，两种模式下搜 `Sea Griffin`、`敏捷` 都能命中。
+- 攻略数据：`utils/game-data.js` 25 项技能各补充英文提示 `tipEn`；英文模式主标题显示英文技能名。
+- 各页面：攻略（分类 / 标签 / 提示 / 路线标题）、计算器（三种模式文案、经验换算与练级估算的动态结果句、任务里程碑）、图鉴（技能筛选、物品用途标签与分类、怪物风格与区域分隔符、计数与加载更多；内部筛选键保持中文，仅显示按语言映射）、任务（Act / 幕次、步数、前置、Step N、Hand in、Rewards）、我的进度（统计说明、弹窗与 toast）全部接入 `t`。
+- **验证**：Node 模拟 `wx` 与 `Page` 生命周期，5 个页面在 中→英→中 往返切换 44 项断言全部通过（含英文标签搜索 273 条、中文标签 265 条、Ranged 筛选 59 条、英文任务搜索 sea griffin → The Big City、tabBar 与导航标题同步）；86 个文案键中英齐全且无未使用项；页面 wxml 除开关按钮「中」字外无硬编码中文；全部 JS 语法通过；主包约 1.44MB。
+
 ## 验证方法汇总
 
 | 项目 | 方法 | 结果 |
@@ -82,7 +91,7 @@
 | 数据完整性 | `require` 后统计条目数 | 与预期一致 |
 | 任务页逻辑 | Node 模拟 Page 生命周期跑筛选/搜索/展开 | 全部符合预期 |
 | 包体积 | 累加文件实际字节 | 约 1.38MB < 2MB |
-| 真机渲染 | 用户手机微信实测 | 界面正常，图标问题已在任务八修复；任务十中文化后待复测 |
+| 真机渲染 | 用户手机微信实测 | 界面正常，图标问题已在任务八修复；任务十、十一改动待复测 |
 
 ## 遗留事项
 

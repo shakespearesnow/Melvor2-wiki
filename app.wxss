@@ -44,3 +44,32 @@ button {
 .primary-button::after {
     border: none;
 }
+
+/* 中英文切换按钮（各页 hero 右上角） */
+.hero {
+    position: relative;
+}
+.lang-switch {
+    position: absolute;
+    top: 22rpx;
+    right: 22rpx;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1rpx solid rgba(255, 255, 255, 0.28);
+    border-radius: 999rpx;
+    padding: 4rpx;
+    z-index: 5;
+}
+.lang-opt {
+    font-size: 20rpx;
+    line-height: 1;
+    padding: 8rpx 16rpx;
+    border-radius: 999rpx;
+    color: #b9c4d2;
+}
+.lang-opt.on {
+    background: #c79a3a;
+    color: #ffffff;
+    font-weight: 700;
+}

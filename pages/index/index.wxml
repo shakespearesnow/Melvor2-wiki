@@ -1,13 +1,17 @@
 <view class="page">
   <view class="hero">
+    <view class="lang-switch" catchtap="onToggleLang">
+      <text class="lang-opt {{lang === 'zh' ? 'on' : ''}}">中</text>
+      <text class="lang-opt {{lang === 'en' ? 'on' : ''}}">EN</text>
+    </view>
     <text class="eyebrow">MELVOR IDLE 2 · EARLY ACCESS</text>
-    <text class="title">冒险者速查手册</text>
-    <text class="subtitle">25 项技能 · 练级路线 · 剧情任务里程碑</text>
+    <text class="title">{{t.index_title}}</text>
+    <text class="subtitle">{{t.index_subtitle}}</text>
   </view>
 
   <view class="search-bar">
     <text class="search-icon">⌕</text>
-    <input class="search-input" placeholder="搜索技能，如 mining / 采矿" bindinput="onSearch" value="{{keyword}}" />
+    <input class="search-input" placeholder="{{t.index_search}}" bindinput="onSearch" value="{{keyword}}" />
   </view>
 
   <view class="category-tabs">
@@ -25,23 +29,23 @@
       <view class="skill-head" data-id="{{item.id}}" bindtap="toggleSkill">
         <view class="skill-icon">{{item.icon}}</view>
         <view class="skill-meta">
-          <text class="skill-name">{{item.name}}</text>
-          <text class="skill-en">{{item.en}}</text>
+          <text class="skill-name">{{item.displayName}}</text>
+          <text class="skill-en" wx:if="{{item.subName}}">{{item.subName}}</text>
         </view>
         <view class="skill-flags">
-          <text class="flag flag-route" wx:if="{{item.hasRoute}}">路线</text>
-          <text class="flag flag-tip">贴士</text>
+          <text class="flag flag-route" wx:if="{{item.hasRoute}}">{{t.index_flagRoute}}</text>
+          <text class="flag flag-tip">{{t.index_flagTip}}</text>
           <text class="chevron {{expandedSkill === item.id ? 'up' : ''}}">⌄</text>
         </view>
       </view>
 
       <view class="skill-detail" wx:if="{{expandedSkill === item.id}}">
         <view class="tip-box">
-          <text class="tip-label">💡 提示</text>
-          <text class="tip-text">{{item.tip}}</text>
+          <text class="tip-label">{{t.index_tipLabel}}</text>
+          <text class="tip-text">{{item.tipText}}</text>
         </view>
         <block wx:if="{{currentRoute.length > 0}}">
-          <text class="route-title">练级路线（解锁等级 / 每次经验）</text>
+          <text class="route-title">{{t.index_routeTitle}}</text>
           <view class="route-row" wx:for="{{currentRoute}}" wx:key="idx">
             <text class="route-index">{{item.idx}}</text>
             <text class="route-name">{{item.name}}</text>
@@ -54,10 +58,10 @@
   </view>
 
   <view class="empty-tip" wx:if="{{skills.length === 0}}">
-    <text>没有找到匹配的技能，换个关键词试试。</text>
+    <text>{{t.index_empty}}</text>
   </view>
 
   <view class="footer-note">
-    <text>数据来源：melvor2.com · 基于抢先体验 build 27079290</text>
+    <text>{{t.index_footer}}</text>
   </view>
 </view>

@@ -1,8 +1,12 @@
 <view class="page">
   <view class="hero">
+    <view class="lang-switch" catchtap="onToggleLang">
+      <text class="lang-opt {{lang === 'zh' ? 'on' : ''}}">中</text>
+      <text class="lang-opt {{lang === 'en' ? 'on' : ''}}">EN</text>
+    </view>
     <text class="eyebrow">CALCULATOR</text>
-    <text class="title">练级与收益计算器</text>
-    <text class="subtitle">用官方经验表，算清楚要刷多少次、多久</text>
+    <text class="title">{{t.calc_title}}</text>
+    <text class="subtitle">{{t.calc_subtitle}}</text>
   </view>
 
   <view class="mode-tabs">
@@ -18,11 +22,11 @@
   <!-- 经验换算 -->
   <view class="card panel" wx:if="{{mode === 'xp'}}">
     <view class="panel-header">
-      <text class="section-title">经验换算</text>
-      <text class="toggle-button" bindtap="toggleXpType">{{xpInputType === 'level' ? '切换到按经验查' : '切换到按等级查'}}</text>
+      <text class="section-title">{{t.calc_xpTitle}}</text>
+      <text class="toggle-button" bindtap="toggleXpType">{{xpInputType === 'level' ? t.calc_xpToggleToXp : t.calc_xpToggleToLevel}}</text>
     </view>
-    <text class="field-label">{{xpInputType === 'level' ? '输入等级 (1-99)' : '输入累计经验值'}}</text>
-    <input class="number-input" type="number" value="{{xpInput}}" bindinput="onXpInput" placeholder="输入数字" />
+    <text class="field-label">{{xpInputType === 'level' ? t.calc_xpLabelLevel : t.calc_xpLabelXp}}</text>
+    <input class="number-input" type="number" value="{{xpInput}}" bindinput="onXpInput" placeholder="{{t.calc_inputPlaceholder}}" />
     <view class="result-box" wx:if="{{xpResult}}">
       <view class="result-row">
         <text class="result-key">{{xpResult.label}}</text>
@@ -35,71 +39,71 @@
       <view class="progress-track">
         <view class="progress-fill" style="width: {{xpResult.percent}}%"></view>
       </view>
-      <text class="progress-caption">占 99 级总经验 {{xpResult.percent}}%</text>
+      <text class="progress-caption">{{xpResult.caption}}</text>
     </view>
   </view>
 
   <!-- 练级估算 -->
   <view class="card panel" wx:if="{{mode === 'actions'}}">
-    <text class="section-title">练级估算</text>
-    <text class="section-subtitle">选技能与练级动作，估算所需次数与时间</text>
+    <text class="section-title">{{t.calc_actionsTitle}}</text>
+    <text class="section-subtitle">{{t.calc_actionsSubtitle}}</text>
 
-    <text class="field-label">技能</text>
+    <text class="field-label">{{t.calc_labelSkill}}</text>
     <picker mode="selector" range="{{skillPicker}}" value="{{skillIndex}}" bindchange="onSkillChange">
       <view class="picker-view">{{skillPicker[skillIndex]}}</view>
     </picker>
 
-    <text class="field-label">练级动作</text>
+    <text class="field-label">{{t.calc_labelAction}}</text>
     <picker mode="selector" range="{{routePicker}}" value="{{routeIndex}}" bindchange="onRouteChange">
       <view class="picker-view">{{routePicker[routeIndex]}}</view>
     </picker>
 
     <view class="two-cols">
       <view class="col">
-        <text class="field-label">起始等级</text>
+        <text class="field-label">{{t.calc_labelFrom}}</text>
         <input class="number-input" type="number" data-field="fromLevel" value="{{fromLevel}}" bindinput="onNumberInput" />
       </view>
       <view class="col">
-        <text class="field-label">目标等级</text>
+        <text class="field-label">{{t.calc_labelTo}}</text>
         <input class="number-input" type="number" data-field="toLevel" value="{{toLevel}}" bindinput="onNumberInput" />
       </view>
     </view>
 
-    <text class="field-label">每小时动作次数（按住机效率自定）</text>
+    <text class="field-label">{{t.calc_labelPerHour}}</text>
     <input class="number-input" type="number" data-field="actionsPerHour" value="{{actionsPerHour}}" bindinput="onNumberInput" />
 
     <view class="result-box" wx:if="{{estimateResult}}">
       <view class="result-row">
-        <text class="result-key">{{estimateResult.fromLabel}} → {{estimateResult.toLabel}} 需要</text>
+        <text class="result-key">{{estimateResult.fromLabel}} → {{estimateResult.toLabel}} {{t.calc_needWord}}</text>
         <text class="result-value highlight">{{estimateResult.needXp}} XP</text>
       </view>
       <view class="result-row">
-        <text class="result-key">{{estimateResult.actionName}}（+{{estimateResult.xpPer}} XP/次）</text>
-        <text class="result-value">约 {{estimateResult.actions}} 次</text>
+        <text class="result-key">{{estimateResult.actionName}}{{t.calc_perActionPre}}{{estimateResult.xpPer}}{{t.calc_perActionSuf}}</text>
+        <text class="result-value">{{estimateResult.actionsText}}</text>
       </view>
       <view class="result-row">
-        <text class="result-key">预计耗时</text>
-        <text class="result-value highlight">≈ {{estimateResult.hours}} 小时</text>
+        <text class="result-key">{{t.calc_estTime}}</text>
+        <text class="result-value highlight">{{estimateResult.timeText}}</text>
       </view>
-      <text class="progress-caption">约 {{estimateResult.minutes}} 分钟 · 时间为按住机次数估算，仅供参考</text>
+      <text class="progress-caption">{{estimateResult.caption}}</text>
     </view>
   </view>
 
   <!-- 任务里程碑 -->
   <view class="card panel" wx:if="{{mode === 'quest'}}">
-    <text class="section-title">剧情任务里程碑</text>
-    <text class="section-subtitle">第一幕 8 个 · 第二幕 9 个，需按顺序完成</text>
-    <view class="quest-item" wx:for="{{quests}}" wx:key="name">
+    <text class="section-title">{{t.calc_questTitle}}</text>
+    <text class="section-subtitle">{{t.calc_questSubtitle}}</text>
+    <view class="quest-item" wx:for="{{quests}}" wx:key="key">
       <view class="quest-head">
         <text class="quest-act">{{item.actText}}</text>
         <text class="quest-name">{{item.name}}</text>
       </view>
-      <view class="quest-line"><text class="quest-label">需求</text><text class="quest-text">{{item.req}}</text></view>
-      <view class="quest-line"><text class="quest-label">奖励</text><text class="quest-text reward">{{item.reward}}</text></view>
+      <view class="quest-line"><text class="quest-label">{{t.calc_questReq}}</text><text class="quest-text">{{item.req}}</text></view>
+      <view class="quest-line"><text class="quest-label">{{t.calc_questReward}}</text><text class="quest-text reward">{{item.reward}}</text></view>
     </view>
   </view>
 
   <view class="footer-note">
-    <text>经验数据来自官方 Early Access build 27079290 · 估算结果仅供参考</text>
+    <text>{{t.calc_footer}}</text>
   </view>
 </view>

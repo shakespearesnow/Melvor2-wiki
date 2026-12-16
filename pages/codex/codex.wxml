@@ -1,14 +1,18 @@
 <view class="page">
   <view class="hero">
+    <view class="lang-switch" catchtap="onToggleLang">
+      <text class="lang-opt {{lang === 'zh' ? 'on' : ''}}">中</text>
+      <text class="lang-opt {{lang === 'en' ? 'on' : ''}}">EN</text>
+    </view>
     <text class="eyebrow">MELVOR IDLE 2 · CODEX</text>
-    <text class="title">冒险者图鉴</text>
-    <text class="subtitle">16 技能层级 · 1811 物品 · 192 怪物</text>
+    <text class="title">{{t.codex_title}}</text>
+    <text class="subtitle">{{t.codex_subtitle}}</text>
   </view>
 
   <view class="tabs">
-    <view class="tab {{tab === 'tree' ? 'active' : ''}}" data-tab="tree" bindtap="switchTab">层级图鉴</view>
-    <view class="tab {{tab === 'item' ? 'active' : ''}}" data-tab="item" bindtap="switchTab">物品</view>
-    <view class="tab {{tab === 'monster' ? 'active' : ''}}" data-tab="monster" bindtap="switchTab">怪物</view>
+    <view class="tab {{tab === 'tree' ? 'active' : ''}}" data-tab="tree" bindtap="switchTab">{{t.codex_tabTree}}</view>
+    <view class="tab {{tab === 'item' ? 'active' : ''}}" data-tab="item" bindtap="switchTab">{{t.codex_tabItems}}</view>
+    <view class="tab {{tab === 'monster' ? 'active' : ''}}" data-tab="monster" bindtap="switchTab">{{t.codex_tabMonsters}}</view>
   </view>
 
   <!-- 层级图鉴 -->
@@ -16,19 +20,19 @@
     <scroll-view class="filters" scroll-x>
       <view
         class="filter {{skillIdx === idx ? 'active' : ''}}"
-        wx:for="{{skillNames}}"
-        wx:for-item="name"
+        wx:for="{{skillFilters}}"
+        wx:for-item="sf"
         wx:for-index="idx"
-        wx:key="name"
+        wx:key="key"
         data-idx="{{idx}}"
         bindtap="pickSkill"
-      >{{name}}</view>
+      >{{sf.label}}</view>
     </scroll-view>
     <view class="search-bar">
       <text class="search-icon">⌕</text>
-      <input class="search-input" placeholder="搜索场景或产物，如 Shallow Pools" bindinput="onTreeSearch" value="{{keyword}}" />
+      <input class="search-input" placeholder="{{t.codex_treeSearch}}" bindinput="onTreeSearch" value="{{keyword}}" />
     </view>
-    <view class="tree-skill" wx:if="{{curSkill}}">{{curSkill.name}} · 共 {{curSkill.cats.length}} 类</view>
+    <view class="tree-skill" wx:if="{{curSkill}}">{{curSkill.name}} · {{curSkill.countText}}</view>
     <view class="tree">
       <view class="cat-block" wx:for="{{curSkill.cats}}" wx:for-item="cat" wx:key="cat">
         <view class="cat-title">
@@ -51,57 +55,57 @@
         </view>
       </view>
     </view>
-    <view class="empty" wx:if="{{curSkill && curSkill.cats.length === 0}}"><text>没有匹配的场景或产物。</text></view>
+    <view class="empty" wx:if="{{curSkill && curSkill.cats.length === 0}}"><text>{{t.codex_treeEmpty}}</text></view>
   </block>
 
   <!-- 物品图鉴 -->
   <block wx:elif="{{tab === 'item'}}">
     <view class="search-bar">
       <text class="search-icon">⌕</text>
-      <input class="search-input" placeholder="搜索物品名称或用途" bindinput="onSearch" value="{{keyword}}" />
+      <input class="search-input" placeholder="{{t.codex_itemSearch}}" bindinput="onSearch" value="{{keyword}}" />
     </view>
     <scroll-view class="filters" scroll-x>
       <view
         class="filter {{itemCategory === item ? 'active' : ''}}"
-        wx:for="{{itemCategories}}"
-        wx:for-item="item"
-        wx:key="*this"
-        data-cat="{{item}}"
+        wx:for="{{itemFilters}}"
+        wx:for-item="ic"
+        wx:key="key"
+        data-cat="{{ic.key}}"
         bindtap="pickItemCategory"
-      >{{item}}</view>
+      >{{ic.label}}</view>
     </scroll-view>
-    <view class="count">共 {{itemTotal}} 件 · 已显示 {{itemShown}}</view>
+    <view class="count">{{t.codex_itemsCountPrefix}}{{itemTotal}}{{t.codex_itemsCountMid}}{{itemShown}}</view>
     <view class="list">
       <view class="row card" wx:for="{{items}}" wx:key="idx">
         <image class="row-icon" wx:if="{{item.icon}}" src="{{item.icon}}" mode="aspectFit" />
         <view class="main">
           <text class="name">{{item.name}}</text>
-          <text class="sub">{{item.tags || '通用'}}</text>
+          <text class="sub">{{item.tags}}</text>
         </view>
         <text class="price">{{item.price}} GP</text>
       </view>
     </view>
-    <view class="empty" wx:if="{{itemTotal === 0}}"><text>没有匹配的物品，换个关键词试试。</text></view>
-    <view class="more" wx:if="{{itemShown < itemTotal}}" bindtap="loadMoreItems"><text>加载更多（{{itemTotal - itemShown}}）</text></view>
+    <view class="empty" wx:if="{{itemTotal === 0}}"><text>{{t.codex_itemsEmpty}}</text></view>
+    <view class="more" wx:if="{{itemShown < itemTotal}}" bindtap="loadMoreItems"><text>{{t.loadMore}} ({{itemTotal - itemShown}})</text></view>
   </block>
 
   <!-- 怪物图鉴 -->
   <block wx:else>
     <view class="search-bar">
       <text class="search-icon">⌕</text>
-      <input class="search-input" placeholder="搜索怪物或区域" bindinput="onSearch" value="{{keyword}}" />
+      <input class="search-input" placeholder="{{t.codex_monsterSearch}}" bindinput="onSearch" value="{{keyword}}" />
     </view>
     <scroll-view class="filters" scroll-x>
       <view
         class="filter {{monStyle === item ? 'active' : ''}}"
-        wx:for="{{monStyles}}"
-        wx:for-item="item"
-        wx:key="*this"
-        data-style="{{item}}"
+        wx:for="{{monFilters}}"
+        wx:for-item="mf"
+        wx:key="key"
+        data-style="{{mf.key}}"
         bindtap="pickMonStyle"
-      >{{item}}</view>
+      >{{mf.label}}</view>
     </scroll-view>
-    <view class="count">共 {{monTotal}} 个 · 已显示 {{monShown}}</view>
+    <view class="count">{{t.codex_monstersCountPrefix}}{{monTotal}}{{t.codex_monstersCountMid}}{{monShown}}</view>
     <view class="list">
       <view class="row card" wx:for="{{monsters}}" wx:key="idx">
         <image class="row-icon" wx:if="{{item.icon}}" src="{{item.icon}}" mode="aspectFit" />
@@ -115,9 +119,9 @@
         </view>
       </view>
     </view>
-    <view class="empty" wx:if="{{monTotal === 0}}"><text>没有匹配的怪物，换个关键词试试。</text></view>
-    <view class="more" wx:if="{{monShown < monTotal}}" bindtap="loadMoreMonsters"><text>加载更多（{{monTotal - monShown}}）</text></view>
+    <view class="empty" wx:if="{{monTotal === 0}}"><text>{{t.codex_monstersEmpty}}</text></view>
+    <view class="more" wx:if="{{monShown < monTotal}}" bindtap="loadMoreMonsters"><text>{{t.loadMore}} ({{monTotal - monShown}})</text></view>
   </block>
 
-  <view class="footer-note"><text>数据来源：melvor2.com · Early Access build 27079290</text></view>
+  <view class="footer-note"><text>{{t.codex_footer}}</text></view>
 </view>

@@ -1,22 +1,33 @@
 const { QUESTS } = require('../../utils/quest-data.js');
+const i18n = require('../../utils/i18n.js');
 
-function toView(q, idx) {
+function toView(q, idx, lang, t) {
+  const en = lang === 'en';
+  const prereq = en ? q.enPrereq : q.prereq;
   return {
+    key: q.order,
     idx: idx + 1,
     act: q.act,
-    name: q.name,
-    en: q.en || '',
-    keywordPool: [q.name, q.summary, q.prereq || '', q.en || '', q.enText || ''].join(' ').toLowerCase(),
-    prereq: q.prereq || '',
-    summary: q.summary,
+    actLabel: q.act === 1 ? t.quests_act1 : t.quests_act2,
+    name: en ? q.en : q.name,
+    metaText: q.steps.length + t.quests_stepsSuffix + ' · ' + (prereq ? t.quests_prereqPrefix + prereq : t.quests_chainStart),
+    summary: en ? q.enSummary : q.summary,
     stepCount: q.steps.length,
-    steps: q.steps,
-    rewards: q.rewards,
+    steps: q.steps.map((s) => ({
+      n: en ? s.enN : s.n,
+      desc: en ? s.enDesc : s.desc,
+      hand: en ? s.enHand : s.hand,
+      goals: en ? s.enGoals : s.goals,
+    })),
+    rewards: en ? q.enRewards : q.rewards,
+    searchText: q.searchText || '',
   };
 }
 
 Page({
   data: {
+    lang: 'zh',
+    t: {},
     acts: [],
     activeAct: 'all',
     keyword: '',
@@ -26,16 +37,35 @@ Page({
   },
 
   onLoad() {
-    const all = QUESTS.map(toView);
+    this.applyLang();
+  },
+
+  onShow() {
+    if (i18n.getLang() !== this.data.lang) this.applyLang();
+  },
+
+  onToggleLang() {
+    i18n.toggleLang();
+    this.applyLang();
+  },
+
+  applyLang() {
+    const lang = i18n.getLang();
+    const t = i18n.getDict(lang);
+    const all = QUESTS.map((q, i) => toView(q, i, lang, t));
     this._all = all;
     this.setData({
+      lang,
+      t,
       total: all.length,
+      expanded: '',
       acts: [
-        { key: 'all', label: '全部', count: all.length },
-        { key: '1', label: '第一幕', count: all.filter((q) => q.act === 1).length },
-        { key: '2', label: '第二幕', count: all.filter((q) => q.act === 2).length },
+        { key: 'all', label: t.quests_filterAll, count: all.length },
+        { key: '1', label: t.quests_filterAct1, count: all.filter((q) => q.act === 1).length },
+        { key: '2', label: t.quests_filterAct2, count: all.filter((q) => q.act === 2).length },
       ],
     }, () => this.applyFilter());
+    i18n.applyChrome(lang, 'quests');
   },
 
   applyFilter() {
@@ -44,7 +74,7 @@ Page({
     const list = this._all.filter((q) => {
       if (activeAct !== 'all' && String(q.act) !== activeAct) return false;
       if (!kw) return true;
-      return q.keywordPool.indexOf(kw) >= 0;
+      return q.searchText.indexOf(kw) >= 0 || q.name.toLowerCase().indexOf(kw) >= 0;
     });
     this.setData({ list });
   },
@@ -60,8 +90,8 @@ Page({
   },
 
   toggleQuest(event) {
-    const name = event.currentTarget.dataset.name;
-    this.setData({ expanded: this.data.expanded === name ? '' : name });
+    const key = event.currentTarget.dataset.key;
+    this.setData({ expanded: this.data.expanded === key ? '' : key });
   },
 
   noop() {},

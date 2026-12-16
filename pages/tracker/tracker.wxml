@@ -1,29 +1,33 @@
 <view class="page">
   <view class="hero">
+    <view class="lang-switch" catchtap="onToggleLang">
+      <text class="lang-opt {{lang === 'zh' ? 'on' : ''}}">中</text>
+      <text class="lang-opt {{lang === 'en' ? 'on' : ''}}">EN</text>
+    </view>
     <text class="eyebrow">MY PROGRESS</text>
-    <text class="title">我的技能进度</text>
-    <text class="subtitle">记录你的等级，自动保存在本机</text>
+    <text class="title">{{t.tracker_title}}</text>
+    <text class="subtitle">{{t.tracker_subtitle}}</text>
   </view>
 
   <view class="card stats-card">
     <view class="stat-grid">
       <view class="stat-item">
         <text class="stat-value">{{stats.avgLabel}}</text>
-        <text class="stat-label">平均等级</text>
+        <text class="stat-label">{{t.tracker_avgLevel}}</text>
       </view>
       <view class="stat-item">
         <text class="stat-value">{{stats.maxed}}</text>
-        <text class="stat-label">满级技能</text>
+        <text class="stat-label">{{t.tracker_maxed}}</text>
       </view>
       <view class="stat-item">
         <text class="stat-value">{{stats.total}}</text>
-        <text class="stat-label">等级总和</text>
+        <text class="stat-label">{{t.tracker_totalLevels}}</text>
       </view>
     </view>
     <view class="overall-track">
       <view class="overall-fill" style="width: {{stats.percent}}%"></view>
     </view>
-    <text class="stat-caption">总进度 {{stats.percent}}% · 平均等级约 {{stats.avgXp}} XP</text>
+    <text class="stat-caption">{{stats.caption}}</text>
   </view>
 
   <view class="category-tabs">
@@ -41,7 +45,7 @@
       <view class="tracker-icon">{{item.icon}}</view>
       <view class="tracker-body">
         <view class="tracker-top">
-          <text class="tracker-name">{{item.name}}</text>
+          <text class="tracker-name">{{item.displayName}}</text>
           <text class="tracker-level">Lv. {{item.level}}</text>
         </view>
         <view class="mini-track">
@@ -56,9 +60,9 @@
     </view>
   </view>
 
-  <button class="reset-button" bindtap="resetAll">重置全部进度</button>
+  <button class="reset-button" bindtap="resetAll">{{t.tracker_reset}}</button>
 
   <view class="footer-note">
-    <text>等级仅保存在当前设备本地 · 满级上限 99</text>
+    <text>{{t.tracker_footer}}</text>
   </view>
 </view>

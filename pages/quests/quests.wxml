@@ -1,8 +1,12 @@
 <view class="page">
   <view class="hero">
+    <view class="lang-switch" catchtap="onToggleLang">
+      <text class="lang-opt {{lang === 'zh' ? 'on' : ''}}">中</text>
+      <text class="lang-opt {{lang === 'en' ? 'on' : ''}}">EN</text>
+    </view>
     <text class="eyebrow">MELVOR IDLE 2 · QUESTS</text>
-    <text class="title">剧情任务</text>
-    <text class="subtitle">全 17 个主线任务 · 第一幕 8 个 · 第二幕 9 个</text>
+    <text class="title">{{t.quests_title}}</text>
+    <text class="subtitle">{{t.quests_subtitle}}</text>
   </view>
 
   <scroll-view class="filters" scroll-x>
@@ -17,17 +21,17 @@
 
   <view class="search-bar">
     <text class="search-icon">⌕</text>
-    <input class="search-input" placeholder="搜索任务名、简介或物品，支持中英文" bindinput="onSearch" value="{{keyword}}" />
+    <input class="search-input" placeholder="{{t.quests_search}}" bindinput="onSearch" value="{{keyword}}" />
   </view>
 
-  <view class="count">共 {{list.length}} 个任务 · 点击展开详情</view>
+  <view class="count">{{t.quests_count}}</view>
 
   <view class="list">
     <view
-      class="quest card {{expanded === item.name ? 'open' : ''}}"
+      class="quest card {{expanded === item.key ? 'open' : ''}}"
       wx:for="{{list}}"
-      wx:key="name"
-      data-name="{{item.name}}"
+      wx:key="key"
+      data-key="{{item.key}}"
       bindtap="toggleQuest"
     >
       <view class="quest-head">
@@ -35,14 +39,14 @@
         <view class="quest-main">
           <view class="quest-name-row">
             <text class="quest-name">{{item.name}}</text>
-            <text class="act-badge act-{{item.act}}">{{item.act === 1 ? '第一幕' : '第二幕'}}</text>
+            <text class="act-badge act-{{item.act}}">{{item.actLabel}}</text>
           </view>
-          <text class="quest-meta">{{item.stepCount}} 步 · {{item.prereq ? '前置：' + item.prereq : '任务链起点'}}</text>
+          <text class="quest-meta">{{item.metaText}}</text>
         </view>
-        <text class="chevron">{{expanded === item.name ? '▾' : '▸'}}</text>
+        <text class="chevron">{{expanded === item.key ? '▾' : '▸'}}</text>
       </view>
 
-      <view class="quest-body" wx:if="{{expanded === item.name}}" catchtap="noop">
+      <view class="quest-body" wx:if="{{expanded === item.key}}" catchtap="noop">
         <view class="summary">{{item.summary}}</view>
 
         <view class="steps">
@@ -53,7 +57,7 @@
             </view>
             <view class="step-tasks" wx:if="{{st.hand.length > 0 || st.goals.length > 0}}">
               <view class="task-hand" wx:if="{{st.hand.length > 0}}">
-                <text class="task-label">上交</text>
+                <text class="task-label">{{t.quests_handIn}}</text>
                 <view class="chips">
                   <text class="chip hand" wx:for="{{st.hand}}" wx:for-item="h" wx:key="*this">{{h}}</text>
                 </view>
@@ -67,7 +71,7 @@
         </view>
 
         <view class="rewards">
-          <text class="block-label">奖励</text>
+          <text class="block-label">{{t.quests_rewards}}</text>
           <view class="chips">
             <text class="chip reward" wx:for="{{item.rewards}}" wx:for-item="r" wx:key="*this">{{r}}</text>
           </view>
@@ -75,7 +79,7 @@
       </view>
     </view>
 
-    <view class="empty" wx:if="{{list.length === 0}}"><text>没有匹配的任务。</text></view>
-    <view class="footer-note">数据源自 melvor2.com 官方任务指南 · 共 {{total}} 个任务 · 任务名与物品名为中文译名</view>
+    <view class="empty" wx:if="{{list.length === 0}}"><text>{{t.quests_empty}}</text></view>
+    <view class="footer-note">{{t.quests_footer}}</view>
   </view>
 </view>
